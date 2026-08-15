@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tarjetas Personajes y Famosos</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      background: #111827;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      cursor: pointer;
+    }
+
+    .card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 600px;
+      min-height: 350px;
+      border-radius: 24px;
+      padding: 40px 30px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .card-text {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: #1f2937;
+      line-height: 1.3;
+    }
+
+    @media (max-width: 600px) {
+      .card-text {
+        font-size: 1.8rem;
+      }
+      .card {
+        min-height: 280px;
+        padding: 30px 20px;
+      }
+    }
+  </style>
+</head>
+<body onclick="nextCard()">
+
+  <div class="card" id="card">
+    <div class="card-text" id="cardText">Tocá la pantalla para empezar</div>
+  </div>
+
+  <script>
+    const personajes = [
+      // Disney / Pixar
+      "Mickey Mouse", "Minnie Mouse", "Donald", "Daisy", "Goofy", "Pluto", "Peter Pan", "Campanita / Tinker Bell", "Wendy", "Capitán Garfio", "Ariel", "Eric", "Úrsula", "Sebastián", "Flounder", "Bella", "Bestia", "Gastón", "Lumière", "Cenicienta", "Anastasia", "Drizella", "Blancanieves", "La Reina Malvada", "Los siete enanitos", "Aladdín", "Jazmín", "Jafar", "Genio", "Mulán", "Mushu", "Shang", "Pocahontas", "Moana", "Maui", "Rapunzel", "Flynn Rider", "Madre Gothel", "Enredados", "Elsa", "Anna", "Olaf", "Kristoff", "Sven", "Hans", "Simba", "Nala", "Mufasa", "Scar", "Timón", "Pumba", "Rafiki", "Woody", "Buzz Lightyear", "Jessie", "Lotso", "Dory", "Nemo", "Marlin", "Mike Wazowski", "Sulley", "Boo", "Rayo McQueen", "Mérida", "Mamá de Mérida", "Hiro Hamada", "Baymax", "Ralph", "Vanellope", "Stitch", "Lilo", "Félix", "Yoongi", "Pepa", "Ernesto de la Cruz", "Dante (perro coco)", "Hércules", "Hades", "Megara", "Zeus", "Tarzán", "Jane", "Esmeralda", "Quasimodo", "Frollo", "Robin Hood", "Winnie Pooh", "Piglet", "Tigger", "Igor", "Alicia", "Sombrerero Loco", "Reina de Corazones", "Cruella de Vil", "Maléfica", "Dr. Facilier", "Yzma", "Kronk", "Kuzco",
+
+      // Marvel / DC / Cómics
+      "Spider-Man", "Iron Man", "Capitán América", "Thor", "Hulk", "Black Widow", "Doctor Strange", "Loki", "Thanos", "Deadpool", "Wolverine", "Venom", "Star-Lord", "Ant-Man", "Batman", "Superman", "Wonder Woman", "Flash", "Aquaman", "Linterna verde", "Supergirl", "Robin", "Joker", "Harley Quinn", "Catwoman", "Raven",
+
+      // Cine / Terror / Pop
+      "Harry Potter", "Chucky", "Freddy Krueger", "Jason Voorhees", "Michael Myers", "Ghostface", "Pennywise", "Annabelle", "Leatherface", "Beetlejuice", "Nosferatu", "Frankenstein", "Drácula", "Hombre Lobo", "La Momia", "Morticia Addams", "Homero Simpson", "Marge Simpson", "Bart Simpson", "Lisa Simpson", "Maggie Simpson", "SpongeBob / Bob Esponja", "Patricio Estrella", "Calamardo", "Shrek", "Fiona", "Burro", "Lord Farquaad", "Gato con Botas", "Po", "Kung Fu Panda", "Gru", "Stuart", "Coraline", "Willy Wonka", "Rocky Balboa", "Indiana Jones", "Jack Sparrow", "Buda", "Jesus",
+
+      // Anime / Manga
+      "Goku", "Naruto Uzumaki", "Luffy", "Zoro", "Nami", "Sanji", "Tanjiro", "Nezuko", "Zenitsu", "Gojo Satoru", "Yuji Itadori", "Megumi Fushiguro", "Nobara Kugisaki", "Eren Jaeger", "Mikasa Ackerman", "Levi Ackerman", "Light Yagami", "L", "Sailor Moon", "Pikachu",
+
+      // Famosos / Artistas / Argentinos
+      "Susana Giménez", "Mirtha Legrand", "Marcelo Tinelli", "Guillermo Francella", "Adrián Suar", "Ricardo Darín", "Cris Morena", "Marley", "Guido Kaczka", "Ángel de Brito", "Jorge Rial", "Viviana Canosa", "Pampita", "Yanina Latorre", "Moria Casán", "Wanda Nara", "China Suárez", "Lali Espósito", "Tini Stoessel", "Emilia Mernes", "María Becerra", "Nicki Nicole", "Nathy Peluso", "Cazzu", "Duki", "Trueno", "Wos", "Bizarrap", "Lit Killah", "Tiago PZK", "Paulo Londra", "Rusherking", "Luck Ra", "La Joaqui", "Jimena Barón", "Karina La Princesita", "Ángela Leiva", "Soledad Pastorutti", "Abel Pintos", "Chano", "Airbag", "Andrés Calamaro", "Fito Páez", "Gustavo Cerati", "Mercedes Sosa", "Rodrigo", "Gilda", "Marcelo Polino", "Darío Barassi", "Nancy Dupláa", "Mercedes Morán",
+
+      // Streamers / Youtubers / K-Pop
+      "ElRubius", "Spreen", "Coscu", "Momo", "Davoo Xeneize", "Germán Garmendia", "La Divaza", "Robleis", "Yami Sadfie", "Luli González", "Kevsho", "Mica Suárez", "Mariale", "Martín Cirio", "MrBeast", "BTS", "Stray Kids", "Twice", "BLACKPINK", "Lisa", "JungKook"
+    ];
+
+    let availableCards = [...personajes];
+
+    function nextCard() {
+      if (availableCards.length === 0) {
+        availableCards = [...personajes];
+      }
+
+      const randomIndex = Math.floor(Math.random() * availableCards.length);
+      const selectedPersonaje = availableCards.splice(randomIndex, 1)[0];
+      
+      const card = document.getElementById("card");
+      
+      card.style.transform = "scale(0.95)";
+      card.style.opacity = "0.7";
+      
+      setTimeout(() => {
+        document.getElementById("cardText").innerText = selectedPersonaje;
+        card.style.transform = "scale(1)";
+        card.style.opacity = "1";
+      }, 100);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' || e.code === 'ArrowRight') {
+        nextCard();
+      }
+    });
+  </script>
+</body>
+</html>
